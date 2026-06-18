@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAUD & TK Bintang Cendekia | Membangun Generasi Cerdas & Berkarakter</title>
+    <meta name="description" content="Profil PAUD & TK Bintang Cendekia - Sekolah Anak Usia Dini modern, profesional, dan menyenangkan dengan kurikulum unggulan.">
+    
+    <!-- Google Fonts (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3.2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6.4.2 (Untuk icon tambahan lebih bervariasi) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- Custom CSS Overrides -->
+    <style>
+        :root {
+            --primary-color: #0D6EFD;
+            --secondary-color: #FFC107;
+            --success-color: #198754;
+            --playful-pink: #FF6B6B;
+            --playful-teal: #20C997;
+            --dark-bg: #121212;
+            --dark-card-bg: #1E1E1E;
+            --transition-speed: 0.3s;
+            --font-responsive-hero: clamp(2rem, 5vw, 3.8rem);
+            --font-responsive-title: clamp(1.8rem, 4vw, 2.5rem);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff;
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        [data-bs-theme="dark"] #preloader {
+            background: var(--dark-bg);
+        }
+        .spinner-playful {
+            width: 60px;
+            height: 60px;
+            border: 6px solid #e0e0e0;
+            border-top: 6px solid var(--primary-color);
+            border-right: 6px solid var(--secondary-color);
+            border-bottom: 6px solid var(--success-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Top Bar & Navbar */
+        .top-bar {
+            font-size: 0.85rem;
+            transition: all var(--transition-speed);
+        }
+        .navbar {
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        [data-bs-theme="dark"] .navbar.scrolled {
+            background: rgba(18, 18, 18, 0.95) !important;
+        }
+        .navbar-brand img {
+            max-height: 50px;
+            transition: transform var(--transition-speed);
+        }
+        .navbar-brand:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Hero Carousel */
+        .carousel-item {
+            height: 95vh;
+            min-height: 550px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 100%);
+        }
+        .carousel-caption {
+            bottom: 25%;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero-title {
+            font-size: var(--font-responsive-hero);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        /* Floating Statistics */
+        .stats-container {
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+        }
+        .stat-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        /* Cards & Components */
+        .section-title {
+            font-size: var(--font-responsive-title);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+        .section-title.left-align::after {
+            left: 0;
+            transform: none;
+        }
+
+        /* Program Cards */
+        .program-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all var(--transition-speed) ease;
+        }
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .program-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+        .program-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .program-card:hover .program-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        /* Icon Boxes (Keunggulan) */
+        .icon-box {
+            padding: 30px;
+            border-radius: 24px;
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.03);
+            transition: all var(--transition-speed);
+            height: 100%;
+        }
+        [data-bs-theme="dark"] .icon-box {
+            background: var(--dark-card-bg);
+        }
+        .icon-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(13, 110, 253, 0.1);
+            border-color: rgba(13, 110, 253, 0.2);
+        }
+        .icon-wrapper {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        /* Fasilitas Cards */
+        .facility-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            height: 280px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        .facility-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .facility-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.85) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            color: #fff;
+            transition: background var(--transition-speed);
+        }
+        .facility-card:hover img {
+            transform: scale(1.1);
+        }
+        .facility-card:hover .facility-overlay {
+            background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
+        }
+
+        /* Galeri */
+        .filter-btn {
+            border-radius: 30px;
+            padding: 8px 24px;
+            font-weight: 500;
+            transition: all var(--transition-speed);
+        }
+        .gallery-item {
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 18px;
+            position: relative;
+            height: 240px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item::after {
+            content: '\f341';
+            font-family: "bootstrap-icons";
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 110, 253, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Team Cards */
+        .team-card {
+            border: none;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform var(--transition-speed);
+            text-align: center;
+            background: #ffffff;
+        }
+        [data-bs-theme="dark"] .team-card {
+            background: var(--dark-card-bg);
+        }
+        .team-card:hover {
+            transform: translateY(-8px);
+        }
+        .team-img-container {
+            width: 150px;
+            height: 150px;
+            margin: 30px auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #f0f4f9;
+        }
+        [data-bs-theme="dark"] .team-img-container {
+            border-color: #2a2a2a;
+        }
+        .team-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Testimonials Slider (Swiper) */
+        .swiper-container {
+            padding: 30px 10px 60px 10px;
+        }
+        .testi-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+            position: relative;
+        }
+        [data-bs-theme="dark"] .testi-card {
+            background: var(--dark-card-bg);
+        }
+        .testi-quote-icon {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            color: rgba(13, 110, 253, 0.1);
+        }
+
+        /* FAQ Accordion Customization */
+        .accordion-item {
+            border: none;
+            margin-bottom: 12px;
+            border-radius: 16px !important;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .accordion-button {
+            font-weight: 600;
+            padding: 20px;
+            border-radius: 16px !important;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(13, 110, 253, 0.08);
+            color: var(--primary-color);
+        }
+
+        /* CTA Banner */
+        .cta-section {
+            background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        /* Floating Widgets */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform var(--transition-speed);
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            border: none;
+            transition: transform var(--transition-speed), background-color var(--transition-speed);
+        }
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background-color: #0056b3;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0c1a30;
+            color: #a0aec0;
+        }
+        footer h5 {
+            color: #ffffff;
+            font-weight: 700;
+        }
+        footer a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar-nav" data-bs-offset="100">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="text-center">
+            <div class="spinner-playful mb-3"></div>
+            <h5 class="fw-bold text-primary">Bintang Cendekia</h5>
+        </div>
+    </div>
+
+    <!-- 1. TOP BAR -->
+    <div class="top-bar bg-light dark:bg-dark text-muted py-2 border-b d-none d-lg-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <span class="me-3"><i class="bi bi-clock me-2 text-primary"></i>Jam Operasional: Senin - Jumat, 07:30 - 12:00</span>
+                <span><i class="bi bi-geo-alt me-2 text-primary"></i>Jagakarsa, Jakarta Selatan</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <a href="https://wa.me/6281234567890" target="_blank" class="text-muted me-3 text-decoration-none hover-primary"><i class="bi bi-whatsapp me-1 text-success"></i>0812-3456-7890</a>
+                <a href="mailto:info@bintangcendekia.sch.id" class="text-muted me-3 text-decoration-none"><i class="bi bi-envelope me-1 text-danger"></i>info@bintangcendekia.sch.id</a>
+                <div class="d-flex gap-2">
+                    <a href="#" class="text-muted"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-muted"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-muted"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STICKY NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white py-3" id="main-nav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+                <div class="bg-primary text-white p-2 rounded-circle d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                    <i class="fa-solid fa-star text-warning"></i>
+                </div>
+                <div>
+                    <span class="fw-bold text-primary d-block lh-1">Bintang Cendekia</span>
+                    <small class="text-muted fs-6" style="font-size: 0.75rem !important;">PAUD & Taman Kanak-Kanak</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-nav" aria-controls="navbar-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbar-nav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium gap-1 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profil">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#program">Program</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#keunggulan">Keunggulan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#fasilitas">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ppdb">PPDB</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                    <li class="nav-item ms-lg-2 d-flex align-items-center gap-2">
+                        <!-- Dark Mode Toggle Button -->
+                        <button class="btn btn-outline-secondary btn-sm rounded-circle p-2" id="darkModeToggle" aria-label="Toggle theme">
+                            <i class="bi bi-moon-fill" id="darkModeIcon"></i>
+                        </button>
+                        <button class="btn btn-primary rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#ppdbModal">Daftar Sekarang</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. HERO SECTION WITH CAROUSEL -->
+    <header id="hero" class="position-relative">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1920&auto=format&fit=crop');">
+                    <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+                        <div class="text-center text-white max-w-75" data-aos="fade-up">
+                            <h1 class="hero-title">Membangun Generasi <span class="text-warning">Cerdas</span>, Kreatif & Berkarakter</h1>
+                            <p class="fs-5 my-4 max-w-600 mx-auto opacity-90">Lingkungan belajar yang aman, menyenangkan, dan mendukung tumbuh kembang anak secara optimal sejak dini.</p>
+                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                <button class="btn btn-warning btn-lg rounded-pill px-4 py-3 fw-bold shadow-lg" data-bs-toggle="modal" data-bs-target="#ppdbModal">Daftar Sekarang</button>
+                                <a href="#kontak" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 fw-bold">Jadwalkan Kunjungan</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=1920&auto=format&fit=crop');">
+                    <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+                        <div class="text-center text-white max-w-75">
+                            <h1 class="hero-title">Belajar Melalui <span class="text-success">Bermain</span> Interaktif</h1>
+                            <p class="fs-5 my-4 max-w-600 mx-auto opacity-90">Setiap detik adalah petualangan kognitif, motorik, dan sensorik yang menyenangkan untuk sang buah hati.</p>
+                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                <button class="btn btn-success btn-lg rounded-pill px-4 py-3 fw-bold shadow-lg" data-bs-toggle="modal" data-bs-target="#ppdbModal">Hubungi Kami</button>
+                                <a href="#program" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 fw-bold">Program Pendidikan</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1540479859555-17af45c78602?q=80&w=1920&auto=format&fit=crop');">
+                    <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+                        <div class="text-center text-white max-w-75">
+                            <h1 class="hero-title">Pendidikan Berbasis <span class="text-info">Karakter Mulia</span></h1>
+                            <p class="fs-5 my-4 max-w-600 mx-auto opacity-90">Menanamkan nilai kejujuran, religiusitas, kemandirian, dan kasih sayang secara natural sejak usia belia.</p>
+                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                <button class="btn btn-info btn-lg text-white rounded-pill px-4 py-3 fw-bold shadow-lg" data-bs-toggle="modal" data-bs-target="#ppdbModal">Mulai Daftar</button>
+                                <a href="#keunggulan" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 fw-bold">Mengapa Kami</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <!-- Float Stats (BOASH Inspired layout over Hero) -->
+        <div class="container stats-container d-none d-md-block">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-3">
+                    <div class="card stat-card text-center p-4 bg-white dark:bg-dark">
+                        <div class="card-body">
+                            <h3 class="display-5 fw-bold text-primary">10+</h3>
+                            <p class="text-muted mb-0 fw-semibold">Tahun Pengalaman</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card text-center p-4 bg-white dark:bg-dark">
+                        <div class="card-body">
+                            <h3 class="display-5 fw-bold text-warning">500+</h3>
+                            <p class="text-muted mb-0 fw-semibold">Alumni Terpercaya</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card text-center p-4 bg-white dark:bg-dark">
+                        <div class="card-body">
+                            <h3 class="display-5 fw-bold text-success">25+</h3>
+                            <p class="text-muted mb-0 fw-semibold">Guru Profesional</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card text-center p-4 bg-white dark:bg-dark">
+                        <div class="card-body">
+                            <h3 class="display-5 fw-bold text-danger">A</h3>
+                            <p class="text-muted mb-0 fw-semibold">Akreditasi BAN</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4. TENTANG KAMI -->
+    <section id="profil" class="py-5 mt-md-5">
+        <div class="container py-4">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="position-relative p-3">
+                        <div class="position-absolute bg-warning rounded-4 w-100 h-100" style="top: 0px; left: 0px; z-index: -1; transform: rotate(-3deg);"></div>
+                        <img src="https://images.unsplash.com/photo-1540479859555-17af45c78602?q=80&w=600&auto=format&fit=crop" alt="Kegiatan Kelas Bintang Cendekia" class="img-fluid rounded-4 shadow-lg w-100">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h5 class="text-primary fw-bold text-uppercase tracking-wider">Tentang Kami</h5>
+                    <h2 class="section-title left-align mb-4">Mendidik & Merawat Bintang Kecil Anda</h2>
+                    <p class="text-muted leading-relaxed">
+                        PAUD & TK Bintang Cendekia didirikan dengan visi melahirkan insan cerdas berkepribadian luhur yang mandiri. Mengadopsi prinsip lingkungan pendidikan holistik setara sekolah internasional, kami menyelaraskan kurikulum akademik dengan pembinaan bakat seni, ketangkasan fisik, dan nilai agama yang menyenangkan.
+                    </p>
+                    
+                    <!-- Visi Misi Pills -->
+                    <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active rounded-pill px-4" id="pills-visi-tab" data-bs-toggle="pill" data-bs-target="#pills-visi" type="button" role="tab" aria-controls="pills-visi" aria-selected="true">Visi</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-pill px-4 ms-2" id="pills-misi-tab" data-bs-toggle="pill" data-bs-target="#pills-misi" type="button" role="tab" aria-controls="pills-misi" aria-selected="false">Misi</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-pill px-4 ms-2" id="pills-nilai-tab" data-bs-toggle="pill" data-bs-target="#pills-nilai" type="button" role="tab" aria-controls="pills-nilai" aria-selected="false">Nilai Utama</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content border-0 p-3 bg-light dark:bg-dark rounded-4" id="pills-tabContent">
+                        <div class="tab-pane fade show active" id="pills-visi" role="tabpanel" aria-labelledby="pills-visi-tab">
+                            <p class="fst-italic mb-0 text-muted">"Menjadi lembaga PAUD & TK percontohan yang unggul dalam membina kecerdasan ganda, kemandirian, religiusitas, dan jiwa kepemimpinan anak sejak dini."</p>
+                        </div>
+                        <div class="tab-pane fade" id="pills-misi" role="tabpanel" aria-labelledby="pills-misi-tab">
+                            <ul class="mb-0 text-muted ps-3">
+                                <li>Menciptakan ekosistem belajar yang asri, aman, dan ceria.</li>
+                                <li>Menerapkan metode pembelajaran interaktif berbasis observasi visual & sensorik.</li>
+                                <li>Menanamkan budi pekerti serta kepedulian sosial tinggi.</li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane fade" id="pills-nilai" role="tabpanel" aria-labelledby="pills-nilai-tab">
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-primary rounded-pill p-2 px-3">Religius</span>
+                                <span class="badge bg-warning text-dark rounded-pill p-2 px-3">Kreatif</span>
+                                <span class="badge bg-success rounded-pill p-2 px-3">Mandiri</span>
+                                <span class="badge bg-danger rounded-pill p-2 px-3">Disiplin</span>
+                                <span class="badge bg-info text-dark rounded-pill p-2 px-3">Peduli</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#kontak" class="btn btn-primary rounded-pill px-4 py-2 mt-4 shadow">Hubungi Kami <i class="bi bi-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROGRAM PENDIDIKAN -->
+    <section id="program" class="py-5 bg-light dark:bg-dark">
+        <div class="container py-4">
+            <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+                <h5 class="text-primary fw-bold text-uppercase">Program Akademik</h5>
+                <h2 class="section-title">Kurikulum Terbaik untuk Buah Hati</h2>
+                <p class="text-muted">Pilihan jalur pendidikan berjenjang disesuaikan khusus dengan tingkatan usia dan kemampuan emosional anak.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Program 1 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card program-card h-100 bg-white dark:bg-dark-card">
+                        <div class="program-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?q=80&w=400&auto=format&fit=crop" alt="Playgroup">
+                        </div>
+                        <div class="card-body p-4">
+                            <span class="badge bg-primary-subtle text-primary mb-2">Usia 2-3 Tahun</span>
+                            <h5 class="card-title fw-bold">Kelompok Bermain</h5>
+                            <p class="card-text text-muted fs-6">Menitikberatkan pada kelincahan sensorik, sosialisasi, kognitif verbal awal anak.</p>
+                            <button class="btn btn-link text-primary p-0 fw-semibold text-decoration-none" data-bs-toggle="modal" data-bs-target="#ppdbModal">Detail Program <i class="bi bi-chevron-right fs-7"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Program 2 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card program-card h-100 bg-white dark:bg-dark-card">
+                        <div class="program-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576489922094-27a5bf9d5598?q=80&w=400&auto=format&fit=crop" alt="TK A">
+                        </div>
+                        <div class="card-body p-4">
+                            <span class="badge bg-warning-subtle text-warning-emphasis mb-2">Usia 4-5 Tahun</span>
+                            <h5 class="card-title fw-bold">TK A (Taman Kanak A)</h5>
+                            <p class="card-text text-muted fs-6">Mulai pengenalan membaca santai, berhitung lewat metode balok interaktif, mewarnai.</p>
+                            <button class="btn btn-link text-primary p-0 fw-semibold text-decoration-none" data-bs-toggle="modal" data-bs-target="#ppdbModal">Detail Program <i class="bi bi-chevron-right fs-7"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Program 3 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card program-card h-100 bg-white dark:bg-dark-card">
+                        <div class="program-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=400&auto=format&fit=crop" alt="TK B">
+                        </div>
+                        <div class="card-body p-4">
+                            <span class="badge bg-success-subtle text-success mb-2">Usia 5-6 Tahun</span>
+                            <h5 class="card-title fw-bold">TK B (Taman Kanak B)</h5>
+                            <p class="card-text text-muted fs-6">Persiapan matang masuk SD dengan bimbingan Calistung tanpa membuat anak merasa jenuh.</p>
+                            <button class="btn btn-link text-primary p-0 fw-semibold text-decoration-none" data-bs-toggle="modal" data-bs-target="#ppdbModal">Detail Program <i class="bi bi-chevron-right fs-7"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Program 4 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card program-card h-100 bg-white dark:bg-dark-card">
+                        <div class="program-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=400&auto=format&fit=crop" alt="Tahfidz Cilik">
+                        </div>
+                        <div class="card-body p-4">
+                            <span class="badge bg-danger-subtle text-danger mb-2">Ekstrakurikuler</span>
+                            <h5 class="card-title fw-bold">Tahfidz & Karakter</h5>
+                            <p class="card-text text-muted fs-6">Hafalan doa harian, surah pendek Al-Qur'an, tata cara beribadah praktis sehari-hari.</p>
+                            <button class="btn btn-link text-primary p-0 fw-semibold text-decoration-none" data-bs-toggle="modal" data-bs-target="#ppdbModal">Detail Program <i class="bi bi-chevron-right fs-7"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. KEUNGGULAN SEKOLAH -->
+    <section id="keunggulan" class="py-5">
+        <div class="container py-4">
+            <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+                <h5 class="text-primary fw-bold text-uppercase">Kenapa Kami Berbeda?</h5>
+                <h2 class="section-title">Keunggulan Bintang Cendekia</h2>
+                <p class="text-muted">Inilah alasan mengapa ratusan wali murid mempercayakan putra-putrinya berkembang bersama kami.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Keunggulan 1 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-box">
+                        <div class="icon-wrapper bg-primary-subtle text-primary">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h4 class="fw-bold h5">Guru Bersertifikat</h4>
+                        <p class="text-muted fs-6">Seluruh tenaga pendidik lulusan Sarjana PAUD/Psikologi yang penyayang dan penuh kesabaran.</p>
+                    </div>
+                </div>
+                <!-- Keunggulan 2 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon-box">
+                        <div class="icon-wrapper bg-warning-subtle text-warning">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h4 class="fw-bold h5">Belajar Seru</h4>
+                        <p class="text-muted fs-6">Menerapkan konsep "Gamification" di mana anak belajar materi inti secara interaktif.</p>
+                    </div>
+                </div>
+                <!-- Keunggulan 3 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon-box">
+                        <div class="icon-wrapper bg-success-subtle text-success">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="fw-bold h5">Keamanan 24 Jam</h4>
+                        <p class="text-muted fs-6">Fasilitas terpantau CCTV 24/7 dan gerbang sekolah yang terjaga ketat oleh tim sekuriti.</p>
+                    </div>
+                </div>
+                <!-- Keunggulan 4 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="icon-box">
+                        <div class="icon-wrapper bg-danger-subtle text-danger">
+                            <i class="fa-solid fa-tablet-screen-button"></i>
+                        </div>
+                        <h4 class="fw-bold h5">Laporan Digital</h4>
+                        <p class="text-muted fs-6">Update harian tumbuh kembang, konsumsi makan, dan tugas anak langsung dikirim ke gadget Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FASILITAS SEKOLAH -->
+    <section id="fasilitas" class="py-5 bg-light dark:bg-dark">
+        <div class="container py-4">
+            <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+                <h5 class="text-primary fw-bold text-uppercase">Sarana Prasarana</h5>
+                <h2 class="section-title">Fasilitas Modern Ramah Anak</h2>
+                <p class="text-muted">Kami menjamin seluruh ruangan dan perangkat belajar higienis, steril, serta dirancang khusus bebas risiko bahaya cedera.</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Fasilitas 1 -->
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1564424224827-cd24b8915874?q=80&w=400&auto=format&fit=crop" alt="Ruang Kelas AC">
+                        <div class="facility-overlay">
+                            <h5 class="fw-bold mb-1"><i class="fa-solid fa-chalkboard-user me-2"></i>Kelas Ber-AC</h5>
+                            <small class="opacity-75">Kelas bersih berkapasitas maksimal 15 siswa.</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- Fasilitas 2 -->
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?q=80&w=400&auto=format&fit=crop" alt="Playground Indoor">
+                        <div class="facility-overlay">
+                            <h5 class="fw-bold mb-1"><i class="fa-solid fa-shapes me-2"></i>Playground Indoor</h5>
+                            <small class="opacity-75">Bermain mandi bola, rumah mini, pasir sintetis steril.</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- Fasilitas 3 -->
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1576489922094-27a5bf9d5598?q=80&w=400&auto=format&fit=crop" alt="Perpustakaan">
+                        <div class="facility-overlay">
+                            <h5 class="fw-bold mb-1"><i class="fa-solid fa-book-open-reader me-2"></i>Perpustakaan</h5>
+                            <small class="opacity-75">Ratusan buku dongeng visual untuk melatih fokus.</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- Fasilitas 4 -->
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="facility-card">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=400&auto=format&fit=crop" alt="Mushola UKS">
+                        <div class="facility-overlay">
+                            <h5 class="fw-bold mb-1"><i class="fa-solid fa-kit-medical me-2"></i>Mushola & UKS</h5>
+                            <small class="opacity-75">Unit kesehatan siaga dan ruang ibadah bersih.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. GALERI KEGIATAN -->
+    <section id="galeri" class="py-5">
+        <div class="container py-4">
+            <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+                <h5 class="text-primary fw-bold text-uppercase">Dokumentasi Sekolah</h5>
+                <h2 class="section-title">Galeri Aktivitas Ceria</h2>
+                <p class="text-muted">Potret keceriaan siswa-siswi saat mengeksplorasi kegiatan kreatif harian.</p>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" data-aos="fade-up">
+                <button class="btn btn-outline-primary filter-btn active" data-filter="all">Semua</button>
+                <button class="btn btn-outline-primary filter-btn" data-filter="belajar">Belajar</button>
+                <button class="btn btn-outline-primary filter-btn" data-filter="bermain">Bermain</button>
+                <button class="btn btn-outline-primary filter-btn" data-filter="pentas">Pentas Seni</button>
+                <button class="btn btn-outline-primary filter-btn" data-filter="trip">Outing Class</button>
+            </div>
+            
+            <div class="row g-3" id="gallery-grid">
+                <!-- Item 1 -->
+                <div class="col-sm-6 col-md-4 gallery-col" data-category="belajar">
+                    <div class="gallery-item shadow-sm" onclick="showLightbox('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=400&auto=format&fit=crop" alt="Belajar bersama">
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="col-sm-6 col-md-4 gallery-col" data-category="bermain">
+                    <div class="gallery-item shadow-sm" onclick="showLightbox('https://images.unsplash.com/photo-1596464716127-f2a82984de30?q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?q=80&w=400&auto=format&fit=crop" alt="Bermain pasir">
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="col-sm-6 col-md-4 gallery-col" data-category="pentas">
+                    <div class="gallery-item shadow-sm" onclick="showLightbox('https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=400&auto=format&fit=crop" alt="Menari">
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="col-sm-6 col-md-4 gallery-col" data-category="trip">
+                    <div class="gallery-item shadow-sm" onclick="showLightbox('https://images.unsplash.com/photo-1540479859555-17af45c78602?q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1540479859555-17af45c78602?q=80&w=400&auto=format&fit=crop" alt="Edu Trip">
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="col-sm-6 col-md-4 gallery-col" data-category="belajar">
+                    <div class="gallery-item shadow-sm" onclick="showLightbox('https://images.unsplash.com/photo-1576489922094-27a5bf9d5598?q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1576489922094-27a5bf9d5598?q=80&w=400&auto=format&fit=crop" alt="Membaca">
+                    </div>
+                </div>
+                <!-- Item 6 -->
+                <div class="col-sm-6 col-md-4 gallery-col" data-category="bermain">
+                    <div class="gallery-item shadow-sm" onclick="showLightbox('https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=800')">
+                        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=400&auto=format&fit=crop" alt="Permainan luar ruang">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. TIM PENGAJAR -->
+    <section class="py-5 bg-light dark:bg-dark">
+        <div class="container py-4">
+            <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+                <h5 class="text-primary fw-bold text-uppercase">Pendidikan Berhati Tulus</h5>
+                <h2 class="section-title">Tim Pengajar Berpengalaman</h2>
+                <p class="text-muted">Guru-guru profesional yang mendedikasikan ilmu dan kasih sayang tulus bagi setiap murid.</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <!-- Kepala Sekolah -->
+                <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card p-4">
+                        <div class="team-img-container">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop" alt="Ibu Sarah Amelia">
+                        </div>
+                        <h5 class="fw-bold text-dark mt-3 mb-1">Ibu Sarah Amelia, M.Pd.</h5>
+                        <p class="text-primary fw-medium small mb-2">Kepala Sekolah</p>
+                        <p class="text-muted small">Wali terbaik dengan kecintaan tinggi di ranah kurikulum tumbuh kembang anak.</p>
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Wakil Kepala Sekolah -->
+                <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card p-4">
+                        <div class="team-img-container">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop" alt="Ibu Nurul Hidayah">
+                        </div>
+                        <h5 class="fw-bold text-dark mt-3 mb-1">Ibu Nurul Hidayah, S.Psi.</h5>
+                        <p class="text-primary fw-medium small mb-2">Wakil Kepala Sekolah</p>
+                        <p class="text-muted small">Psikolog anak berpengalaman menjaga kestabilan psikososial anak selama di sekolah.</p>
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Guru Kelas -->
+                <div class="col-sm-6 col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-card p-4">
+                        <div class="team-img-container">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop" alt="Ibu Dr. Amira">
+                        </div>
+                        <h5 class="fw-bold text-dark mt-3 mb-1">Ibu Amira Wardana, S.Pd.</h5>
+                        <p class="text-primary fw-medium small mb-2">Guru Utama TK A</p>
+                        <p class="text-muted small">Guru yang ceria, pandai memainkan alat musik pendukung aktivitas interaktif belajar bernyanyi.</p>
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. TESTIMONI ORANG TUA (Swiper Slider) -->
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="text-center max-w-700 mx-auto mb-4" data-aos="fade-up">
+                <h5 class="text-primary fw-bold text-uppercase">Wali Murid Berbicara</h5>
+                <h2 class="section-title">Apa Kata Mereka Tentang Kami?</h2>
+            </div>
+            
+            <div class="swiper mySwiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <!-- Testi 1 -->
+                    <div class="swiper-slide">
+                        <div class="testi-card">
+                            <i class="bi bi-quote testi-quote-icon"></i>
+                            <p class="text-muted fst-italic mb-4">"Menyekolahkan anak saya di Bintang Cendekia adalah pilihan hidup terbaik. Guru-gurunya tulus, sabar, dan fasilitas bermainnya luar biasa bersih."</p>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100" class="rounded-circle border" style="width: 55px; height: 55px;" alt="Ibu Riska">
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark">Ibu Riska Amalia</h6>
+                                    <small class="text-muted">Ibu Rumah Tangga (Ibunda Naura)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testi 2 -->
+                    <div class="swiper-slide">
+                        <div class="testi-card">
+                            <i class="bi bi-quote testi-quote-icon"></i>
+                            <p class="text-muted fst-italic mb-4">"Layanan laporan digital hariannya sangat mendetail. Saya tetap tenang saat bekerja karena bisa tahu jam makan dan tidur siang anak saya."</p>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100" class="rounded-circle border" style="width: 55px; height: 55px;" alt="Bpk Heru">
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark">Bpk. Heru Setiawan</h6>
+                                    <small class="text-muted">Karyawan BUMN (Ayahanda Zio)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testi 3 -->
+                    <div class="swiper-slide">
+                        <div class="testi-card">
+                            <i class="bi bi-quote testi-quote-icon"></i>
+                            <p class="text-muted fst-italic mb-4">"Penanaman tata krama, adab sopan santun dan metode pembiasaan hafalan doa-doa harian sangat menakjubkan bagi anak usia 4 tahun."</p>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=100" class="rounded-circle border" style="width: 55px; height: 55px;" alt="Ibu Dian">
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark">Ibu Dian Sastro</h6>
+                                    <small class="text-muted">Pengusaha Kuliner (Ibunda Keenan)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. INFORMASI PPDB -->
+    <section id="ppdb" class="py-5 bg-light dark:bg-dark">
+        <div class="container py-4">
+            <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+                <h5 class="text-primary fw-bold text-uppercase">Penerimaan Siswa Baru</h5>
+                <h2 class="section-title">Informasi & Alur PPDB TA 2026/2027</h2>
+                <p class="text-muted">Proses pendaftaran mudah, transparan, dan dapat dipandu secara online.</p>
+            </div>
+            
+            <div class="row g-4 align-items-stretch">
+                <!-- Info Pendaftaran Card -->
+                <div class="col-lg-7" data-aos="fade-right">
+                    <div class="card h-100 border-0 rounded-4 shadow-sm p-4 bg-white dark:bg-dark-card">
+                        <h4 class="fw-bold text-dark mb-4 border-bottom pb-3"><i class="bi bi-info-circle text-primary me-2"></i>Alur Proses Penerimaan</h4>
+                        <div class="row g-3">
+                            <div class="col-12 d-flex gap-3">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 40px; height: 40px; font-weight: bold;">1</div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Daftar & Ambil Formulir</h6>
+                                    <p class="text-muted small mb-0">Lengkapi formulir secara online lewat tombol di bawah atau datang ke lokasi langsung.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex gap-3">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 40px; height: 40px; font-weight: bold;">2</div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Trial Class & Observasi Ceria</h6>
+                                    <p class="text-muted small mb-0">Anak berpartisipasi gratis dalam kelas percobaan selama 1 hari untuk menilai adaptasi.</p>
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex gap-3">
+                                <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 40px; height: 40px; font-weight: bold;">3</div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Penyelesaian Berkas & Administrasi</h6>
+                                    <p class="text-muted small mb-0">Lengkapi pas foto, akta lahir anak, KK, dan pelunasan infaq pangkal.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pricing Card -->
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="card h-100 border-0 rounded-4 bg-primary text-white p-4 shadow-lg text-center d-flex flex-column justify-content-between position-relative overflow-hidden">
+                        <div class="position-absolute bg-white opacity-10 rounded-circle" style="width: 200px; height: 200px; bottom: -50px; right: -50px;"></div>
+                        <div>
+                            <span class="badge bg-white text-primary rounded-pill fw-bold px-3 py-2">PROMO BULAN INI</span>
+                            <h3 class="fw-bold my-3">Promo Gelombang 1</h3>
+                            <h2 class="display-6 fw-bold mb-1">Diskon 50%</h2>
+                            <p class="opacity-90">Infaq Gedung / Uang Pangkal</p>
+                            <hr class="border-white opacity-25">
+                            <ul class="text-start list-unstyled ps-4 py-2 small space-y-2">
+                                <li><i class="bi bi-check-circle-fill me-2"></i> Free 1 Set Seragam Batik Eksklusif</li>
+                                <li><i class="bi bi-check-circle-fill me-2"></i> Free Modul Lembar Kerja 1 Semester</li>
+                                <li><i class="bi bi-check-circle-fill me-2"></i> Free Trial Class Observasi</li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 gap-2 d-grid">
+                            <button class="btn btn-warning rounded-pill py-3 fw-bold shadow" data-bs-toggle="modal" data-bs-target="#ppdbModal">Daftar Sekarang</button>
+                            <a href="#" class="btn btn-outline-light rounded-pill py-2 text-decoration-none">Brosur PPDB PDF <i class="bi bi-download ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. FAQ ACCORDION -->
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+                <h5 class="text-primary fw-bold text-uppercase">Bantuan</h5>
+                <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-9" data-aos="fade-up">
+                    <div class="accordion" id="faqAccordion">
+                        <!-- FAQ 1 -->
+                        <div class="accordion-item shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                    Berapa batasan usia minimal untuk Playgroup dan TK?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Playgroup minimal berusia 2 tahun pada bulan Juli tahun ajaran aktif. TK A minimal berusia 4 tahun dan TK B minimal berusia 5 tahun.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 2 -->
+                        <div class="accordion-item shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Apakah kurikulum di TK Bintang Cendekia mengajarkan membaca dan menulis?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Ya, kami mengenalkan Calistung dengan porsi yang wajar melalui metode visual keping kayu alfabet (bukan mengeja membosankan) sehingga anak merasa senang dan nyaman bersiap masuk SD.
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 3 -->
+                        <div class="accordion-item shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Berapa jumlah rasio perbandingan guru dengan siswa dalam satu kelas?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Kami menjaga kualitas pendampingan optimal dengan rasio 1:8 untuk kelas Kelompok Bermain, dan 1:12 untuk kelas Taman Kanak-Kanak (setiap kelas didampingi 1 Guru Utama & 1 Asisten Guru).
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ 4 -->
+                        <div class="accordion-item shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Apakah tersedia metode cicilan pembayaran uang pangkal?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Kami memahami fleksibilitas finansial wali murid, untuk itu uang pangkal pembangunan dapat dicicil hingga maksimal 3 kali cicilan sepanjang semester pertama berjalan.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. CALL TO ACTION (CTA) -->
+    <section class="py-5 cta-section text-center">
+        <div class="container py-5" data-aos="zoom-in">
+            <h2 class="fw-bold display-6 text-white mb-3">Siapkan Masa Depan Cerah Bersama Bintang Cendekia</h2>
+            <p class="max-w-600 mx-auto text-white opacity-90 mb-4 fs-5">Masa keemasan (*Golden Age*) putra-putri Anda tidak akan terulang kembali. Amankan kuota gelombang promo khusus kami hari ini!</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <button class="btn btn-warning btn-lg rounded-pill px-5 py-3 fw-bold shadow-lg" data-bs-toggle="modal" data-bs-target="#ppdbModal">Daftar Sekarang Online</button>
+                <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 fw-bold"><i class="bi bi-whatsapp me-2"></i>Konsultasi WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. KONTAK & LOKASI -->
+    <section id="kontak" class="py-5">
+        <div class="container py-4">
+            <div class="row g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h5 class="text-primary fw-bold text-uppercase">Peta Lokasi & Kontak</h5>
+                    <h2 class="section-title left-align mb-4">Mari Kunjungi Kampus Ceria Kami</h2>
+                    <p class="text-muted">Pintu gerbang kami selalu terbuka bagi Anda untuk melihat proses belajar mengajar kami secara langsung.</p>
+                    
+                    <div class="my-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary-subtle text-primary p-3 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Alamat Lengkap</h6>
+                                <p class="text-muted small mb-0">Jl. Bintang Cendekia No. 45, Jagakarsa, Jakarta Selatan 12620</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success-subtle text-success p-3 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="bi bi-telephone-fill"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Nomor Telepon & WA</h6>
+                                <p class="text-muted small mb-0">(021) 786-4321 / 0812-3456-7890</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps Embed -->
+                    <div class="rounded-4 overflow-hidden border shadow-sm" style="height: 250px;">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15862.911497914758!2d106.81232815!3d-6.26668745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f19db1ad98cf%3A0x6b63f0d014d59f7!2sKemang%2C%20Jakarta%20Selatan!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid" class="w-full h-full border-0 w-100 h-100" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="card border-0 shadow rounded-4 p-4 p-md-5 bg-light dark:bg-dark-card">
+                        <h4 class="fw-bold mb-3"><i class="bi bi-envelope-paper-fill text-primary me-2"></i>Kirim Pesan Cepat</h4>
+                        <p class="text-muted small mb-4">Wali murid baru atau pengunjung umum dapat meninggalkan pertanyaan singkat di bawah.</p>
+                        
+                        <form id="contactForm" class="row g-3 needs-validation" novalidate>
+                            <div class="col-md-6">
+                                <label for="contactName" class="form-label small fw-semibold">Nama Lengkap</label>
+                                <input type="text" class="form-style form-control rounded-3" id="contactName" required>
+                                <div class="invalid-feedback">Masukkan nama Anda.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contactPhone" class="form-label small fw-semibold">No. WhatsApp</label>
+                                <input type="tel" class="form-style form-control rounded-3" id="contactPhone" required>
+                                <div class="invalid-feedback">Masukkan nomor WhatsApp aktif.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="contactEmail" class="form-label small fw-semibold">Alamat Email</label>
+                                <input type="email" class="form-style form-control rounded-3" id="contactEmail" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="contactMsg" class="form-label small fw-semibold">Detail Pertanyaan / Pesan</label>
+                                <textarea class="form-style form-control rounded-3" id="contactMsg" rows="4" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary rounded-pill w-100 py-3 fw-bold">Kirim Pesan Anda</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15. FOOTER PREMIUM -->
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 border-bottom border-secondary pb-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="bg-primary text-white p-2 rounded-circle" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fa-solid fa-star text-warning"></i>
+                        </div>
+                        <span class="h5 fw-bold text-white mb-0">Bintang Cendekia</span>
+                    </div>
+                    <p class="small text-muted mb-4">Sekolah Anak Usia Dini modern dengan fasilitas kelas atas berorientasi pembinaan bakat, kognitif dasar, kemandirian anak.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled space-y-2 small">
+                        <li><a href="#hero">Beranda</a></li>
+                        <li><a href="#profil">Visi & Misi</a></li>
+                        <li><a href="#program">Program Pendidikan</a></li>
+                        <li><a href="#fasilitas">Sarana Belajar</a></li>
+                        <li><a href="#ppdb">PPDB Online</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Program Pendidikan</h5>
+                    <ul class="list-unstyled space-y-2 small">
+                        <li><a href="#program">Kelompok Bermain</a></li>
+                        <li><a href="#program">TK A (Taman Kanak A)</a></li>
+                        <li><a href="#program">TK B (Taman Kanak B)</a></li>
+                        <li><a href="#program">Program Tahfidz Cilik</a></li>
+                        <li><a href="#program">English Fun For Kids</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="mb-4">Berlangganan Newsletter</h5>
+                    <p class="small text-muted mb-3">Dapatkan update berkala, materi parenting sehat gratis setiap minggu.</p>
+                    <form id="newsletterForm" class="d-flex gap-2">
+                        <input type="email" class="form-control rounded-pill px-3" placeholder="Alamat email..." required>
+                        <button type="submit" class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;"><i class="bi bi-send-fill text-dark"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="row pt-4 text-center">
+                <div class="col-12">
+                    <p class="small mb-0 text-muted">&copy; 2026 PAUD & TK Bintang Cendekia. Hak Cipta Dilindungi Undang-Undang.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOTSTRAP MODAL UNTUK PPDB ONLINE -->
+    <div class="modal fade" id="ppdbModal" tabindex="-1" aria-labelledby="ppdbModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+                <div class="modal-header bg-primary text-white border-0 py-3">
+                    <h5 class="modal-title fw-bold" id="ppdbModalLabel"><i class="bi bi-pencil-square me-2"></i>Formulir PPDB Online 2026/2027</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-submit="modal" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5">
+                    <form id="ppdbForm" class="needs-validation" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="parentName" class="form-label small fw-semibold">Nama Wali Murid (Ayah/Ibu)</label>
+                                <input type="text" class="form-control rounded-3 py-2.5" id="parentName" required>
+                                <div class="invalid-feedback">Masukkan nama orang tua.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="parentWa" class="form-label small fw-semibold">No. WhatsApp Aktif</label>
+                                <input type="tel" class="form-control rounded-3 py-2.5" id="parentWa" required>
+                                <div class="invalid-feedback">Masukkan nomor WhatsApp aktif.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="childName" class="form-label small fw-semibold">Nama Lengkap Anak</label>
+                                <input type="text" class="form-control rounded-3 py-2.5" id="childName" required>
+                                <div class="invalid-feedback">Masukkan nama lengkap anak.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="childDob" class="form-label small fw-semibold">Tanggal Lahir Anak</label>
+                                <input type="date" class="form-control rounded-3 py-2.5" id="childDob" required>
+                                <div class="invalid-feedback">Masukkan tanggal lahir anak.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="targetProgram" class="form-label small fw-semibold">Pilih Jalur Program Pendidikan</label>
+                                <select class="form-select rounded-3 py-2.5" id="targetProgram" required>
+                                    <option value="" selected disabled>Pilih Program...</option>
+                                    <option value="playgroup">Kelompok Bermain (Playgroup) - Usia 2-3 Tahun</option>
+                                    <option value="tka">Taman Kanak-Kanak A (TK A) - Usia 4-5 Tahun</option>
+                                    <option value="tkb">Taman Kanak-Kanak B (TK B) - Usia 5-6 Tahun</option>
+                                </select>
+                                <div class="invalid-feedback">Pilih salah satu program pendidikan.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="parentNotes" class="form-label small fw-semibold">Catatan Khusus (Opsional / Contoh: Alergi makanan, dll)</label>
+                                <textarea class="form-control rounded-3" id="parentNotes" rows="3"></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-warning rounded-pill w-100 py-3 fw-bold text-dark shadow-sm">Kirim Pendaftaran & Dapatkan Undangan Trial</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR GALLERY -->
+    <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true" style="background: rgba(0,0,0,0.85);">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-0 text-center position-relative">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close" style="z-index: 9999;"></button>
+                    <img id="lightboxImg" src="" alt="Gallery Lightbox" class="img-fluid rounded-4 shadow-lg max-h-80vh">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING WHATSAPP CHAT BUTTON -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20PAUD%20TK%20Bintang%20Cendekia%2C%20saya%20ingin%20bertanya%20mengenai%20info%20pendaftaran%20siswa%20baru." target="_blank" class="whatsapp-float shadow-lg animate-bounce" aria-label="Chat WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top shadow" id="backToTopBtn" aria-label="Kembali Ke Atas">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <!-- Bootstrap 5.3.2 Bundled JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <!-- Swiper Slider JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Custom Script & Interactive Logic -->
+    <script>
+        // 1. Preloader dismissal
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.visibility = 'hidden';
+            }, 500);
+        });
+
+        // 2. Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // 3. Navigation Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('main-nav');
+            const topBtn = document.getElementById('backToTopBtn');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Back to top appearance
+            if (window.scrollY > 400) {
+                topBtn.style.display = 'flex';
+            } else {
+                topBtn.style.display = 'none';
+            }
+        });
+
+        // Scroll back to top trigger
+        document.getElementById('backToTopBtn').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 4. Initialize Swiper Slider (Testimonials)
+        const swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 4500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                }
+            }
+        });
+
+        // 5. Dynamic Lightbox Trigger for Gallery
+        function showLightbox(imgUrl) {
+            const lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+            document.getElementById('lightboxImg').src = imgUrl;
+            lightboxModal.show();
+        }
+
+        // 6. Gallery Filtering System
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-col');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active from other buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filterValue = this.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    const cat = item.getAttribute('data-category');
+                    if (filterValue === 'all' || cat === filterValue) {
+                        item.style.display = 'block';
+                        // Trigger AOS animation again inside display block
+                        item.classList.add('aos-animate');
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 7. Dark Mode Toggle System
+        const toggleBtn = document.getElementById('darkModeToggle');
+        const darkIcon = document.getElementById('darkModeIcon');
+        const htmlElement = document.documentElement;
+
+        // Check cache for preferences
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-bs-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                darkIcon.className = 'bi bi-sun-fill';
+                darkIcon.style.color = '#FFC107';
+            } else {
+                darkIcon.className = 'bi bi-moon-fill';
+                darkIcon.style.color = '';
+            }
+        }
+
+        // 8. Bootstrap Form Validation (PPDB & Contact Forms)
+        (() => {
+            'use strict'
+            const forms = document.querySelectorAll('.needs-validation')
+            
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    } else {
+                        event.preventDefault(); // Stop normal postback for demo purposes
+                        
+                        // Close modal dynamically if form inside modal was sent
+                        if (form.id === 'ppdbForm') {
+                            const modalElement = document.getElementById('ppdbModal');
+                            const modal = bootstrap.Modal.getInstance(modalElement);
+                            modal.hide();
+                            
+                            showFormFeedback('Pendaftaran PPDB Berhasil dikirim! Admin kami akan menghubungi Anda segera untuk jadwal Trial Class.');
+                        } else if (form.id === 'contactForm') {
+                            showFormFeedback('Pesan Anda berhasil dikirim ke Admin Bintang Cendekia.');
+                            form.reset();
+                        }
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+
+        // Helper notification feedback system inside iframe environment
+        function showFormFeedback(message) {
+            const feedbackContainer = document.createElement('div');
+            feedbackContainer.className = 'position-fixed bottom-0 start-50 translate-middle-x mb-4 z-50';
+            feedbackContainer.innerHTML = `
+                <div class="alert alert-success alert-dismissible fade show shadow-lg rounded-3" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i> ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            document.body.appendChild(feedbackContainer);
+            setTimeout(() => {
+                feedbackContainer.remove();
+            }, 5500);
+        }
+
+        // Newsletter subscription handler
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showFormFeedback('Terima kasih telah berlangganan info edukasi & parenting mingguan kami!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
